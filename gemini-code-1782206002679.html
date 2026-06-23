@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms. Lê Hằng English - Premium Practice Suite</title>
+    <!-- Tailwind CSS For Dynamic UI Components -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(-45deg, #f1e9ff, #e2f1ff, #ffeef8, #e8f9f2);
+            background-size: 400% 400%;
+            animation: gradientAnimation 20s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Fluid Glow Animation (Hiệu ứng loang màu) */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .blob-glow-1 {
+            position: fixed; top: 10%; left: -10%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(168,85,247,0.25) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(60px); z-index: -1; animation: floatBlob 12s ease-in-out infinite alternate;
+        }
+        .blob-glow-2 {
+            position: fixed; bottom: 10%; right: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(45,212,191,0.25) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(80px); z-index: -1; animation: floatBlob 16s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(50px, 40px) scale(1.15); }
+        }
+
+        /* Floating Space Elements Canvas overlay */
+        #particles-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .premium-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-28 relative">
+
+    <!-- Canvas For Hearts & Stars Interactive Particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Glowing fluid background circles -->
+    <div class="blob-glow-1"></div>
+    <div class="blob-glow-2"></div>
+
+    <!-- Brand Header Area -->
+    <header class="max-w-5xl w-full mx-auto pt-8 px-4 flex flex-col items-center relative z-10">
+        <div class="flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-purple-700 via-pink-600 to-indigo-700 text-white font-extrabold text-xs tracking-widest uppercase shadow-xl shadow-purple-600/30 transform hover:scale-105 transition-all">
+            <span>✨ LỚP HỌC TIẾNG ANH CHẤT LƯỢNG CAO - MS. LÊ HẰNG ENGLISH ✨</span>
+        </div>
+    </header>
+
+    <!-- Top Notice Alert Banner Box -->
+    <section class="max-w-5xl w-full mx-auto px-4 mt-5 relative z-10">
+        <div class="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-400 rounded-3xl p-5 text-center text-xs md:text-sm text-amber-950 font-bold shadow-lg leading-relaxed relative overflow-hidden">
+            <div class="absolute -top-6 -left-6 w-12 h-12 bg-amber-400/20 rounded-full blur-xl"></div>
+            ⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG TỪ CÔ HẰNG ⚠️<br>
+            Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+            Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+            <span class="text-rose-600 text-sm font-extrabold block mt-1.5 animate-pulse">👇 KÉO TỚI ĐÂU, LÀM NGAY TỚI ĐÓ ! 👇</span>
+        </div>
+    </section>
+
+    <!-- Navigation Switcher System (Color Coded Tabs) -->
+    <nav class="max-w-5xl w-full mx-auto px-4 mt-6 relative z-10">
+        <div class="grid grid-cols-2 gap-4 p-2 bg-slate-900/10 backdrop-blur-md rounded-2xl border border-white/60 shadow-inner">
+            <button onclick="changeSectionTab('ex1')" id="tab-ex1" class="py-3.5 text-xs md:text-sm font-extrabold rounded-xl text-center transition-all bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-xl shadow-purple-700/40">
+                🎯 PHẦN 1: Exercise 1 (Phát Âm)
+            </button>
+            <button onclick="changeSectionTab('ex2')" id="tab-ex2" class="py-3.5 text-xs md:text-sm font-black rounded-xl text-center transition-all text-purple-950 hover:bg-white/70">
+                ⚡ PHẦN 2: Exercise 2 (Trọng Âm)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Dynamic Feed Window -->
+    <main class="max-w-5xl w-full mx-auto px-4 mt-6 relative z-10">
+        <div class="premium-card rounded-3xl p-6 md:p-8 shadow-2xl border border-purple-200">
+            
+            <!-- Dynamic Colorful Indicator Header -->
+            <div class="mb-5 flex items-center gap-3">
+                <span id="header-icon" class="text-2xl p-2 bg-purple-200 rounded-xl text-purple-700 shadow-sm">🗣️</span>
+                <h2 id="exercise-main-title" class="text-purple-950 font-black text-sm md:text-base leading-relaxed">
+                    Exercise 1: Choose the word (A, B, C, or D) whose underlined part is pronounced differently from the others.
+                </h2>
+            </div>
+            
+            <!-- Dashed Rainbow Separator Line -->
+            <div class="h-[2px] bg-gradient-to-r from-purple-400 via-pink-400 to-teal-400 mb-8"></div>
+
+            <!-- Vertical Container for the Test Items -->
+            <div id="quiz-feed-wrapper" class="space-y-12">
+                <!-- JavaScript automatically renders detailed elements here -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Fixed Sticky Dynamic Scorebar Scoreboard -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t-2 border-purple-200 py-4 px-6 flex justify-between items-center shadow-[0_-10px_35px_rgba(124,58,237,0.15)] z-50">
+        <div class="text-purple-950 font-extrabold text-sm md:text-base flex items-center gap-2 bg-purple-100/80 px-4 py-2 rounded-2xl border-2 border-purple-300">
+            🥇 <span class="text-slate-700">Điểm số của con:</span> <span id="footer-live-score" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 ml-1">0</span>
+        </div>
+        <button onclick="alertFinishMessage()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-black px-8 py-3 rounded-2xl flex items-center gap-2 shadow-xl shadow-emerald-500/30 transition-all text-xs md:text-sm uppercase tracking-wider">
+            Nộp Bài Về Cô Hằng 🚀
+        </button>
+    </div>
+
+    <!-- Program Execution Script Core Script -->
+    <script>
+        // --- 1. HTML5 Canvas Particles System (Stars and Hearts Animation) ---
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        const shapesPool = ['★', '♥', '✨', '☁️'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class BackgroundParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 14 + 10;
+                this.speedY = Math.random() * 0.6 + 0.2;
+                this.speedX = Math.sin(Math.random() * 2) * 0.3;
+                this.char = shapesPool[Math.floor(Math.random() * shapesPool.length)];
+                this.opacity = Math.random() * 0.4 + 0.1;
+                const colors = ['#a855f7', '#ec4899', '#3b82f6', '#14b8a6', '#eab308'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.y = canvas.height + 20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.char, this.x, this.y);
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 35; i++) {
+                particlesArray.push(new BackgroundParticle());
+            }
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+
+        // --- 2. Advanced Audio Feedback System ---
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        function playSoundNotification(success) {
+            if (!audioContext) return;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain); gain.connect(audioContext.destination);
+            
+            if (success) {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioContext.currentTime); 
+                osc.frequency.setValueAtTime(880.00, audioContext.currentTime + 0.08); 
+                gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                osc.start(); osc.stop(audioContext.currentTime + 0.3);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                gain.gain.setValueAtTime(0.18, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.25);
+                osc.start(); osc.stop(audioContext.currentTime + 0.25);
+            }
+        }
+
+
+        // --- 3. Complete Updated Database (Exercise 1 & Exercise 2) ---
+        const exerciseData = {
+            ex1: [
+                { id: 1, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "watch", B: "talk", C: "small", D: "almost" }, answer: "A", exp: "👉 <strong>watch</strong> phát âm là âm ngắn /ɒ/ (/wɒtʃ/).<br>👉 Các từ còn lại phát âm là âm dài /ɔː/: <em>talk</em> (/tɔːk/), <em>small</em> (/smɔːl/), <em>almost</em> (/ˈɔːlməʊst/)." },
+                { id: 2, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "doll", B: "smoke", C: "fox", D: "bottle" }, answer: "B", exp: "👉 <strong>smoke</strong> phát âm là nguyên âm đôi /əʊ/ (/sməʊk/).<br>👉 Các từ còn lại phát âm là nguyên âm ngắn /ɒ/: <em>doll</em> (/dɒl/), <em>fox</em> (/fɒks/), <em>bottle</em> (/ˈbɒtl/)." },
+                { id: 3, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "work", B: "bored", C: "pork", D: "horse" }, answer: "A", exp: "👉 <strong>work</strong> phát âm là âm /ɜː/ (/wɜːk/).<br>👉 Các từ còn lại phát âm là âm /ɔː/: <em>bored</em> (/bɔːd/), <em>pork</em> (/pɔːk/), <em>horse</em> (/hɔːs/)." },
+                { id: 4, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "normal", B: "lord", C: "before", D: "doctor" }, answer: "D", exp: "👉 <strong>doctor</strong> phát âm là âm ngắn /ɒ/ (/ˈdɒktə(r)/).<br>👉 Các từ còn lại phát âm là âm dài /ɔː/: <em>normal</em> (/ˈnɔːml/), <em>lord</em> (/lɔːd/), <em>before</em> (/bɪˈfɔː(r)/)." },
+                { id: 5, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "autumn", B: "author", C: "daughter", D: "laugh" }, answer: "D", exp: "👉 <strong>laugh</strong> phát âm là âm /ɑː/ (/lɑːf/) hoặc /æ/ theo giọng Mỹ.<br>👉 Các từ còn lại phát âm là âm /ɔː/: <em>autumn</em> (/ˈɔːtəm/), <em>author</em> (/ˈɔːθə(r)/), <em>daughter</em> (/ˈgɔːtə(r)/)." },
+                { id: 6, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "hall", B: "quad", C: "haunt", D: "dawn" }, answer: "B", exp: "👉 <strong>quad</strong> phát âm là âm ngắn /ɒ/ (/kwɒd/).<br>👉 Các từ còn lại phát âm là âm dài /ɔː/: <em>hall</em> (/hɔːl/), <em>haunt</em> (/hɔːnt/), <em>dawn</em> (/dɔːn/)." },
+                { id: 7, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "hot", B: "pot", C: "job", D: "joke" }, answer: "D", exp: "👉 <strong>joke</strong> phát âm là nguyên âm đôi /əʊ/ (/dʒəʊk/).<br>👉 Các từ còn lại phát âm là âm ngắn /ɒ/: <em>hot</em> (/hɒt/), <em>pot</em> (/pot/), <em>job</em> (/dʒɒb/)." },
+                { id: 8, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "or", B: "often", C: "story", D: "naughty" }, answer: "B", exp: "👉 <strong>often</strong> phát âm chuẩn Anh-Anh hiện đại sử dụng âm ngắn /ɒ/ (/ˈɒfn/).<br>👉 Các từ còn lại đều có âm dài /ɔː/: <em>or</em> (/ɔː(r)/), <em>story</em> (/ˈstɔːri/), <em>naughty</em> (/ˈnɔːti/)." },
+                { id: 9, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "awful", B: "stand", C: "stall", D: "naughty" }, answer: "B", exp: "👉 <strong>stand</strong> phát âm là âm bẹt /æ/ (/stænd/).<br>👉 Các từ còn lại đều được phát âm là âm dài /ɔː/: <em>awful</em> (/ˈɔːfl/), <em>stall</em> (/sɔːl/), <em>naughty</em> (/ˈnɔːti/)." },
+                { id: 10, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "launch", B: "torch", C: "lord", D: "word" }, answer: "D", exp: "👉 <strong>word</strong> phát âm là âm /ɜː/ (/wɜːd/).<br>👉 Các từ còn lại phát âm là âm /ɔː/: <em>launch</em> (/lɔːntʃ/), <em>torch</em> (/tɔːtʃ/), <em>lord</em> (/lɔːd/)." },
+                { id: 11, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "port", B: "short", C: "clock", D: "orphan" }, answer: "C", exp: "👉 <strong>clock</strong> phát âm là âm ngắn /ɒ/ (/klɒk/).<br>👉 Các từ còn lại phát âm là âm dài /ɔː/: <em>port</em> (/pɔːt/), <em>short</em> (/ʃɔːt/), <em>orphan</em> (/ˈɔːfn/)." },
+                { id: 12, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "gotten", B: "onion", C: "top", D: "block" }, answer: "B", exp: "👉 <strong>onion</strong> phát âm là âm ngắn /ʌ/ (/ˈʌnjən/).<br>👉 Các từ còn lại phát âm là âm /ɒ/: <em>gotten</em> (/ˈgɒtn/), <em>top</em> (/tɒp/), <em>block</em> (/blɒk/)." },
+                { id: 13, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "fan", B: "cat", C: "want", D: "back" }, answer: "C", exp: "👉 <strong>want</strong> phát âm là âm ngắn /ɒ/ (/wɒt/).<br>👉 Các từ còn lại phát âm là âm bẹt /æ/: <em>fan</em> (/fæn/), <em>cat</em> (/kæt/), <em>back</em> (/bæk/)." },
+                { id: 14, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "wash", B: "swan", C: "fall", D: "quality" }, answer: "C", exp: "👉 <strong>fall</strong> phát âm là âm dài /ɔː/ (/fɔːl/).<br>👉 Các từ còn lại phát âm là âm ngắn /ɒ/: <em>wash</em> (/wɒʃ/), <em>swan</em> (/swɒn/), <em>quality</em> (/ˈkwɒləti/)." },
+                { id: 15, text: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:", options: { A: "always", B: "salt", C: "what", D: "ball" }, answer: "C", exp: "👉 <strong>what</strong> phát âm là âm ngắn /ɒ/ (/wɒt/).<br>👉 Các từ còn lại phát âm là âm dài /ɔː/: <em>always</em> (/ˈɔːlweɪz/), <em>salt</em> (/sɔːlt/), <em>ball</em> (/bɔːl/)." }
+            ],
+            ex2: [
+                { id: 1, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "prepare", B: "tofu", C: "mineral", D: "melon" }, answer: "A", exp: "👉 <strong>prepare</strong> là động từ có trọng âm nhấn vào âm tiết thứ 2 (/prɪˈpeə(r)/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>tofu</em> (/ˈtəʊfuː/), <em>mineral</em> (/ˈmɪnərəl/), <em>melon</em> (/ˈmelən/)." },
+                { id: 2, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "order", B: "ingredient", C: "winter", D: "noodle" }, answer: "B", exp: "👉 <strong>ingredient</strong> có trọng âm nhấn vào âm tiết thứ 2 (/ɪnˈgəriːdiənt/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>order</em> (/ˈɔːdə(r)/), <em>winter</em> (/ˈwɪntə(r)/), <em>noodle</em> (/ˈnuːdl/)." },
+                { id: 3, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "apple", B: "millilitre", C: "describing", D: "litre" }, answer: "C", exp: "👉 <strong>describing</strong> có dạng gốc động từ 'describe' nhấn vào âm tiết thứ 2 (/dɪˈskraɪbɪŋ/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>apple</em> (/ˈæpl/), <em>millilitre</em> (/ˈmɪliliːtə(r)/), <em>litre</em> (/ˈliːtə(r)/)." },
+                { id: 4, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "quantity", B: "omelette", C: "butter", D: "variety" }, answer: "D", exp: "👉 <strong>variety</strong> có trọng âm nhấn vào âm tiết thứ 2 (/vəˈraɪəti/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>quantity</em> (/ˈkwɒntəti/), <em>omelette</em> (/ˈɒmlət/), <em>butter</em> (/ˈbʌtə(r)/)." },
+                { id: 5, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "delicious", B: "onion", C: "recipe", D: "pepper" }, answer: "A", exp: "👉 <strong>delicious</strong> có đuôi '-ious' trọng âm rơi vào trước nó -> âm tiết thứ 2 (/dɪˈlɪʃəs/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>onion</em> (/ˈʌnjən/), <em>recipe</em> (/ˈresəpi/), <em>pepper</em> (/ˈpepə(r)/)." },
+                { id: 6, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "pancake", B: "exhibition", C: "orange", D: "carton" }, answer: "B", exp: "👉 <strong>exhibition</strong> có đuôi '-tion' trọng âm rơi vào trước nó -> âm tiết thứ 3 (/ˌeksɪˈbɪʃn/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>pancake</em> (/ˈpænkeɪk/), <em>orange</em> (/ˈɒrɪndʒ/), <em>carton</em> (/ˈkɑːtn/)." },
+                { id: 7, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "lemonade", B: "biscuit", C: "interview", D: "boneless" }, answer: "A", exp: "👉 <strong>lemonade</strong> có đuôi '-ade' nhận trọng âm chính -> âm tiết thứ 3 (/ˌleməˈneɪd/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>biscuit</em> (/ˈbɪskɪt/), <em>interview</em> (/ˈɪntəvjuː/), <em>boneless</em> (/ˈbəʊnləs/)." },
+                { id: 8, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "hurry", B: "traditional", C: "slices", D: "sticky" }, answer: "B", exp: "👉 <strong>traditional</strong> có đuôi '-al' kết hợp cấu trúc '-tion' nhấn trước nó -> âm tiết thứ 2 (/trəˈdɪʃənl/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>hurry</em> (/ˈhʌri/), <em>slices</em> (/slaɪsɪz/), <em>sticky</em> (/ˈstɪki/)." },
+                { id: 9, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "mainly", B: "seafood", C: "tomato", D: "habits" }, answer: "C", exp: "👉 <strong>tomato</strong> có trọng âm nhấn vào âm tiết thứ 2 (/təˈmɑːtəʊ/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>mainly</em> (/ˈmeɪnli/), <em>seafood</em> (/ˈsiːfuːd/), <em>habits</em> (/ˈhæbɪts/)." },
+                { id: 10, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "slices", B: "about", C: "special", D: "children" }, answer: "B", exp: "👉 <strong>about</strong> có trọng âm nhấn vào âm tiết thứ 2 (/əˈbaʊt/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>slices</em> (/slaɪsɪz/), <em>special</em> (/ˈspeʃl/), <em>children</em> (/ˈtʃɪldrən/)." },
+                { id: 11, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "sausage", B: "cereal", C: "chocolate", D: "tomato" }, answer: "D", exp: "👉 <strong>tomato</strong> có trọng âm nhấn vào âm tiết thứ 2 (/təˈmɑːtəʊ/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>sausage</em> (/ˈsɒsɪdʒ/), <em>cereal</em> (/ˈsɪəriəl/), <em>chocolate</em> (/ˈtʃɒklət/)." },
+                { id: 12, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "mineral", B: "lemonade", C: "noodle", D: "butter" }, answer: "B", exp: "👉 <strong>lemonade</strong> có đuôi trọng âm nhấn cuối -> âm tiết thứ 3 (/ˌleməˈneɪd/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 1: <em>mineral</em> (/ˈmɪnərəl/), <em>noodle</em> (/ˈnuːdl/), <em>butter</em> (/ˈbʌtə(r)/)." },
+                { id: 13, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "decide", B: "combine", C: "apply", D: "happen" }, answer: "D", exp: "👉 <strong>happen</strong> là động từ ngoại lệ, kết thúc bằng âm ngắn nên trọng âm nhấn âm tiết 1 (/ˈhæpən/).<br>👉 Các từ còn lại đều là động từ nhấn âm tiết thứ 2: <em>decide</em> (/dɪˈsaɪd/), <em>combine</em> (/kəmˈbaɪn/), <em>apply</em> (/əˈplaɪ/)." },
+                { id: 14, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "believe", B: "marriage", C: "response", D: "maintain" }, answer: "B", exp: "👉 <strong>marriage</strong> là danh từ 2 âm tiết có đuôi '-iage' nhấn âm tiết thứ 1 (/ˈmærɪdʒ/).<br>👉 Các từ còn lại đều nhấn vào âm tiết thứ 2: <em>believe</em> (/bɪˈliːv/), <em>response</em> (/rɪˈspɒns/), <em>maintain</em> (/meɪnˈteɪn/)." },
+                { id: 15, text: "Chọn từ có trọng âm chính khác biệt so với các từ còn lại:", options: { A: "confident", B: "important", C: "together", D: "exciting" }, answer: "A", exp: "👉 <strong>confident</strong> là tính từ 3 âm tiết có trọng âm rơi vào âm tiết thứ 1 (/ˈkɒnfɪdənt/).<br>👉 Các từ còn lại nhấn vào âm tiết thứ 2: <em>important</em> (/ɪmˈpɔːtnt/), <em>together</em> (/təˈgeðə(r)/), <em>exciting</em> (/ɪkˈsaɪtɪŋ/)." }
+            ]
+        };
+
+        let currentActiveSection = 'ex1';
+        let studentAccumulatedScore = 0;
+        let loggedExamProgress = { ex1: {}, ex2: {} };
+
+        function changeSectionTab(sectionKey) {
+            currentActiveSection = sectionKey;
+            
+            const btn1 = document.getElementById('tab-ex1');
+            const btn2 = document.getElementById('tab-ex2');
+            const headerText = document.getElementById('exercise-main-title');
+            const headerIcon = document.getElementById('header-icon');
+
+            if (sectionKey === 'ex1') {
+                btn1.className = "py-3.5 text-xs md:text-sm font-extrabold rounded-xl text-center transition-all bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-xl shadow-purple-700/40";
+                btn2.className = "py-3.5 text-xs md:text-sm font-black rounded-xl text-center transition-all text-purple-950 hover:bg-white/70";
+                headerText.innerText = "Exercise 1: Choose the word (A, B, C, or D) whose underlined part is pronounced differently from the others.";
+                headerIcon.innerText = "🗣️";
+            } else {
+                btn2.className = "py-3.5 text-xs md:text-sm font-extrabold rounded-xl text-center transition-all bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-xl shadow-purple-700/40";
+                btn1.className = "py-3.5 text-xs md:text-sm font-black rounded-xl text-center transition-all text-purple-950 hover:bg-white/70";
+                headerText.innerText = "Exercise 2: Choose the word (A, B, C, or D) whose main stress is different from the others in the group.";
+                headerIcon.innerText = "⚡";
+            }
+
+            renderQuizListFeed();
+        }
+
+        function renderQuizListFeed() {
+            const feedContainer = document.getElementById('quiz-feed-wrapper');
+            feedContainer.innerHTML = '';
+
+            const activeList = exerciseData[currentActiveSection];
+
+            activeList.forEach((questionObj, index) => {
+                const questionContainerCard = document.createElement('div');
+                questionContainerCard.className = "pb-8 border-b border-purple-200 last:border-none";
+
+                // Header text layout
+                const blockHeader = document.createElement('div');
+                blockHeader.className = "flex items-start gap-3 mb-4";
+                blockHeader.innerHTML = `
+                    <span class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white text-[11px] font-black px-3.5 py-1.5 rounded-full shrink-0 mt-0.5 shadow-md shadow-purple-700/20">CÂU ${index + 1}</span>
+                    <span class="font-bold text-slate-900 text-sm md:text-base leading-relaxed">${questionObj.text}</span>
+                `;
+                questionContainerCard.appendChild(blockHeader);
+
+                // Option items wrapper grid (2x2 grid)
+                const buttonsGrid = document.createElement('div');
+                buttonsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+
+                const historicalState = loggedExamProgress[currentActiveSection][index];
+
+                Object.entries(questionObj.options).forEach(([key, value]) => {
+                    const optionBtn = document.createElement('button');
+                    
+                    // High Contrast Border State
+                    optionBtn.className = "option-card flex items-center justify-between p-4 bg-white border-2 border-purple-300 rounded-2xl text-left text-sm font-bold text-slate-800 hover:bg-purple-50 hover:border-purple-600 transition-all shadow-md shadow-purple-900/5";
+                    
+                    let statusRadioNode = `<span class="w-5 h-5 rounded-full border-2 border-purple-400 bg-white flex items-center justify-center shrink-0"></span>`;
+
+                    if (historicalState) {
+                        optionBtn.disabled = true; // Lock action
+                        if (key === questionObj.answer) {
+                            // Correct Choice - Ultra Bold Emerald Border
+                            optionBtn.className = "option-card flex items-center justify-between p-4 bg-emerald-50 border-[3px] border-emerald-600 rounded-2xl text-left text-sm font-extrabold text-emerald-950 shadow-md shadow-emerald-600/10";
+                            statusRadioNode = `<span class="w-5 h-5 rounded-full bg-emerald-600 flex items-center justify-center text-white text-[11px] font-black shrink-0">✓</span>`;
+                        } else if (historicalState.selected === key) {
+                            // Wrong Selection - Ultra Bold Rose Border
+                            optionBtn.className = "option-card flex items-center justify-between p-4 bg-rose-50 border-[3px] border-rose-600 rounded-2xl text-left text-sm font-extrabold text-rose-950 shadow-md shadow-rose-600/10";
+                            statusRadioNode = `<span class="w-5 h-5 rounded-full bg-rose-600 flex items-center justify-center text-white text-[11px] font-black shrink-0">✕</span>`;
+                        } else {
+                            // Non-selected items state after answering
+                            optionBtn.className = "option-card flex items-center justify-between p-4 bg-slate-100 border-2 border-slate-200 opacity-40 rounded-2xl text-left text-sm font-semibold text-slate-400 shadow-none";
+                            statusRadioNode = `<span class="w-5 h-5 rounded-full border border-slate-300 bg-slate-50 shrink-0"></span>`;
+                        }
+                    } else {
+                        optionBtn.onclick = () => processStudentSelection(index, key);
+                    }
+
+                    optionBtn.innerHTML = `<span><strong class="text-purple-700 font-black text-base mr-2">${key}.</strong> ${value}</span> ${statusRadioNode}`;
+                    buttonsGrid.appendChild(optionBtn);
+                });
+
+                questionContainerCard.appendChild(buttonsGrid);
+
+                // High-Fidelity Scientific Explanation Area
+                if (historicalState) {
+                    const structuralExpBox = document.createElement('div');
+                    structuralExpBox.className = "mt-4 p-4 md:p-5 bg-gradient-to-br from-purple-50 to-indigo-50 border-2 border-purple-300 rounded-2xl shadow-md relative overflow-hidden";
+                    structuralExpBox.innerHTML = `
+                        <div class="flex items-center gap-2 font-black text-purple-950 uppercase text-xs mb-2 tracking-wider">
+                            <span class="text-base">💡</span> GIẢI THÍCH CHI TIẾT TỪ CÔ LÊ HẰNG:
+                        </div>
+                        <div class="text-slate-800 text-xs md:text-sm leading-relaxed space-y-1 pl-6 border-l-4 border-purple-500 font-semibold">
+                            ${questionObj.exp}
+                        </div>
+                    `;
+                    questionContainerCard.appendChild(structuralExpBox);
+                }
+
+                feedContainer.appendChild(questionContainerCard);
+            });
+        }
+
+        function processStudentSelection(index, optionChar) {
+            if (loggedExamProgress[currentActiveSection][index]) return;
+
+            const referenceQuestion = exerciseData[currentActiveSection][index];
+            const isCorrect = (optionChar === referenceQuestion.answer);
+
+            if (isCorrect) {
+                studentAccumulatedScore += 10;
+            }
+
+            loggedExamProgress[currentActiveSection][index] = { selected: optionChar, isCorrect: isCorrect };
+            document.getElementById('footer-live-score').innerText = studentAccumulatedScore;
+            
+            playSoundNotification(isCorrect);
+            renderQuizListFeed();
+        }
+
+        function alertFinishMessage() {
+            alert(`🎉 Chúc mừng con đã hoàn thành xuất sắc bài tập của Ms. Lê Hằng!\n🏆 Tổng điểm con đạt được: ${studentAccumulatedScore} điểm.`);
+        }
+
+        // Initialize application on screen load
+        window.onload = () => {
+            renderQuizListFeed();
+        };
+    </script>
+</body>
+</html>
